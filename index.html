@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none';base-uri 'none';object-src 'none'">
-<title>Trendmart ｜ 門票體驗版</title>
+<title>Trendmart ｜ 演出日期及座區</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJpIiB4MT0iLjgiIHkxPSIwIiB4Mj0iLjE1IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg5NzFmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ4MmVkYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNSAyNCAyNCkiPjxwYXRoIGZpbGw9InVybCgjaSkiIGQ9Ik0zIDE1YTYgNiAwIDAgMSA2LTZoMzBhNiA2IDAgMCAxIDYgNnY1YTQgNCAwIDEgMCAwIDh2NWE2IDYgMCAwIDEtNiA2SDlhNiA2IDAgMCAxLTYtNnYtNWE0IDQgMCAxIDAgMC04eiIvPjxwYXRoIGQ9Ik0zMi41IDEwdjRtMCA1djNtMCA1djNtMCA1djMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xOS43IDE0LjZjMS44IDYuOCAzIDcuOSA5LjEgOS4yLTYuMyAxLjgtNy43IDMuMS05LjEgOS41LTEuNC02LjItMy4xLTcuOS05LjMtOS41IDYuMy0xLjUgNy44LTIuNyA5LjMtOS4yWiIgZmlsbD0id2hpdGUiLz48L2c+PC9zdmc+Cg=="><style>*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#0c0d10;--ink:#f7f7fa;--sub:#b2b3c0;--panel:#191a20;--line:#303137;--accent:#b7a8ff;font:1.0625rem/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang HK",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 body,h1,h2,h3,p{margin:0}header,main,footer{width:min(1240px,92%);margin:auto}header,nav,.brand,.row,.spread,.bar,.meta,.meta span,.artist,.tag,#filters,nav a,nav button,.search{display:flex;align-items:center;gap:12px}
@@ -46,11 +46,102 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;pad
 @media(max-width:820px){.company{align-items:start;flex-direction:column;padding:17px 0 8px;gap:13px}#party{width:min(100%,400px);gap:4px;justify-content:space-between}#party button{width:clamp(40px,12vw,48px);height:clamp(40px,12vw,48px);min-height:40px}.heroCopy .caption{font-size:.95rem;margin-top:9px}.checkout .spread{flex-wrap:wrap;gap:4px}.checkout .spread b{font-size:1.23rem}.heroCopy .row{gap:12px}.heroCopy .row b{font-size:.95rem}.heroCopy .white{padding-inline:17px}.checkout small{font-size:.83rem}.show .from small{display:inline;margin-left:9px}}
 /* Keep neighbouring panels of the three-panel photograph out of the hero. */
 #hero .art{background-size:auto 306%}
-.offline{color:var(--sub);font-size:.9rem}nav{width:auto}header{justify-content:space-between}@media(max-width:550px){.offline{display:none}nav button{font-size:.84rem}}</style>
+.offline{color:var(--sub);font-size:.9rem}nav{width:auto}header{justify-content:space-between}@media(max-width:550px){.offline{display:none}nav button{font-size:.84rem}}#publicHead{display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:6px}
+#publicHead nav{width:auto}
+#publicHead nav a,.demoBack{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 17px;border-radius:28px;background:#1c1c24;border:1px solid #ffffff24;font-size:.93rem;white-space:nowrap}
+#publicHead .brand{display:flex}
+#publicHead .whyLink{display:inline-block}
+#banner{background:radial-gradient(ellipse at 94% 32%,#7350d36b,transparent 57%),linear-gradient(115deg,#21173f,#181031 57%,#36255d);border:1px solid #ffffff18;position:relative;overflow:hidden;border-radius:26px;padding:clamp(28px,4.3vw,60px);isolation:isolate}
+#banner svg{position:absolute;width:64%;height:100%;right:0;top:0;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 45%)}
+#banner h1{font-size:clamp(2.1rem,4.2vw,3.8rem);line-height:1.16;margin:14px 0 18px;letter-spacing:-.045em;text-wrap:balance}
+#banner p{color:#e1dbef;max-width:30em;text-wrap:pretty}
+#banner .tag{font-size:.88rem;font-weight:600;letter-spacing:.12em;color:#d7caff}
+#directory{margin:34px 0 52px;scroll-margin-top:20px}
+#directory .bar{gap:15px;margin-bottom:15px}
+#directory h2{font-size:1.65rem}
+#directory input{padding:10px 18px;width:min(360px,100%);min-height:48px}
+#directory .bar>span{flex:1}
+#matches{font-size:1rem;color:#c0bccf;font-weight:400;padding-left:12px;white-space:nowrap}
+#artists{display:flex;gap:8px;flex-wrap:wrap;padding:5px 0 20px}
+#artists button{font-size:.93rem;min-height:44px;padding:7px 18px;border-radius:28px}
+#artists button[aria-pressed=true]{background:#eeebff;color:#221838}
+#directory details{border-top:1px solid #ffffff22}
+#directory summary{display:grid;grid-template-columns:minmax(140px,1.1fr) minmax(175px,2fr) minmax(175px,1.2fr) auto;align-items:center;gap:20px;cursor:pointer;padding:24px 8px;list-style:none}
+#directory summary::-webkit-details-marker{display:none}
+#directory summary:hover{background:#ffffff04}
+#directory summary:focus-visible{outline:2px solid #c6b3ff;outline-offset:-2px}
+#directory summary strong{font-size:1.36rem}
+#directory time{display:block;font-weight:650;font-size:1.18rem;font-variant-numeric:tabular-nums}
+#directory small{font-size:.91rem;line-height:1.35}
+#directory .pending{font-size:.95rem;color:#d6d1df}
+#directory .reveal{font-size:.97rem;color:#c4b7ff;display:flex;gap:9px;align-items:center;justify-self:end}
+.reveal:after{display:inline-block;content:"";width:8px;height:8px;transform:rotate(45deg);border-right:2px solid;border-bottom:2px solid;margin:0 3px 5px}
+details[open] .reveal:after{transform:rotate(225deg);margin:4px 3px 0}
+#directory .areas{display:flex;gap:9px;flex-wrap:wrap;margin:0 8px 23px;align-items:center}
+#directory .areas b{font-size:1rem;padding-right:8px}
+#directory .areas span{border:1px solid #ab98ff3b;padding:7px 14px;background:#b094ff14;color:#e5dcff;border-radius:11px;font-size:1rem;font-weight:550}
+#directory .areas p{color:var(--sub);font-size:.92rem;width:100%;margin-top:6px}
+#directory .sub{padding:16px 4px;border-top:1px solid var(--line)}
+#empty{padding:25px 0}
+#empty button{margin-top:14px}
+@media(max-width:820px){
+#directory summary{grid-template-columns:1fr auto;gap:8px;padding:20px 1px}
+#directory summary strong{grid-area:1/1/2/2;font-size:1.25rem}
+#directory time{grid-area:2/1/3/3;display:flex;align-items:center;gap:8px;font-size:1rem}
+#directory time small{margin:0}
+#directory .pending{grid-area:3/1/4/3;font-size:.93rem}
+#directory .reveal{grid-area:1/2/2/3;font-size:.93rem}
+#directory .areas{margin-inline:0}
+#directory .areas b{width:100%}
+#directory .bar{flex-direction:column;align-items:stretch}
+#directory input{width:100%}
+#publicHead .whyLink{display:none}
+#directory h2{font-size:1.42rem;line-height:1.3}
+#publicHead nav a{padding:7px 12px;font-size:.89rem}
+#directory{margin-top:24px}
+#banner{padding:25px 21px 29px;border-radius:20px}
+#banner svg{width:100%;opacity:.4;right:-22%}
+#banner h1{font-size:clamp(1.78rem,7.5vw,2.65rem)}
+#banner p{font-size:.96rem}
+#artists button{padding:7px 13px}
+}
+@media(max-width:360px){#publicHead .brand{font-size:1.18rem}#publicHead .brand img{width:30px}#publicHead nav a{padding:6px 10px}}
+
+</style>
 
 </head>
 <body>
-<header><div class="identity"><a href="#" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJpIiB4MT0iLjgiIHkxPSIwIiB4Mj0iLjE1IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg5NzFmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ4MmVkYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNSAyNCAyNCkiPjxwYXRoIGZpbGw9InVybCgjaSkiIGQ9Ik0zIDE1YTYgNiAwIDAgMSA2LTZoMzBhNiA2IDAgMCAxIDYgNnY1YTQgNCAwIDEgMCAwIDh2NWE2IDYgMCAwIDEtNiA2SDlhNiA2IDAgMCAxLTYtNnYtNWE0IDQgMCAxIDAgMC04eiIvPjxwYXRoIGQ9Ik0zMi41IDEwdjRtMCA1djNtMCA1djNtMCA1djMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xOS43IDE0LjZjMS44IDYuOCAzIDcuOSA5LjEgOS4yLTYuMyAxLjgtNy43IDMuMS05LjEgOS41LTEuNC02LjItMy4xLTcuOS05LjMtOS41IDYuMy0xLjUgNy44LTIuNyA5LjMtOS4yWiIgZmlsbD0id2hpdGUiLz48L2c+PC9zdmc+Cg==" width="42" alt="">Trendmart</a><button class="whyLink" data-action="story" aria-label="關於 Trendmart">同你鍾意嘅，再近一步。</button></div><nav id="links"></nav></header>
+<header id="publicHead"><div class="identity"><a href="./" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJpIiB4MT0iLjgiIHkxPSIwIiB4Mj0iLjE1IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg5NzFmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ4MmVkYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNSAyNCAyNCkiPjxwYXRoIGZpbGw9InVybCgjaSkiIGQ9Ik0zIDE1YTYgNiAwIDAgMSA2LTZoMzBhNiA2IDAgMCAxIDYgNnY1YTQgNCAwIDEgMCAwIDh2NWE2IDYgMCAwIDEtNiA2SDlhNiA2IDAgMCAxLTYtNnYtNWE0IDQgMCAxIDAgMC04eiIvPjxwYXRoIGQ9Ik0zMi41IDEwdjRtMCA1djNtMCA1djNtMCA1djMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xOS43IDE0LjZjMS44IDYuOCAzIDcuOSA5LjEgOS4yLTYuMyAxLjgtNy43IDMuMS05LjEgOS41LTEuNC02LjItMy4xLTcuOS05LjMtOS41IDYuMy0xLjUgNy44LTIuNyA5LjMtOS4yWiIgZmlsbD0id2hpdGUiLz48L2c+PC9zdmc+Cg==" width="42" alt="">Trendmart</a><a class="whyLink" href="#why">同你鍾意嘅，再近一步。</a></div><nav><a href="?demo=1">模擬揀位 ↗</a></nav></header>
+<main><section id="banner"><svg viewBox="0 0 800 320" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#d3bbff" stroke-width="1.25"><path d="M-30 160 C180 420 340 -140 510 114 S790 180 880 10" stroke-opacity="0.25"/><path d="M-30 164 C180 414 340 -132 510 119 S790 173 880 16" stroke-opacity="0.26"/><path d="M-30 168 C180 408 340 -124 510 124 S790 166 880 22" stroke-opacity="0.28"/><path d="M-30 172 C180 402 340 -116 510 129 S790 159 880 28" stroke-opacity="0.29"/><path d="M-30 176 C180 396 340 -108 510 134 S790 152 880 34" stroke-opacity="0.31"/><path d="M-30 180 C180 390 340 -100 510 139 S790 145 880 40" stroke-opacity="0.32"/><path d="M-30 184 C180 384 340 -92 510 144 S790 138 880 46" stroke-opacity="0.33"/><path d="M-30 188 C180 378 340 -84 510 149 S790 131 880 52" stroke-opacity="0.35"/><path d="M-30 192 C180 372 340 -76 510 154 S790 124 880 58" stroke-opacity="0.36"/><path d="M-30 196 C180 366 340 -68 510 159 S790 117 880 64" stroke-opacity="0.38"/><path d="M-30 200 C180 360 340 -60 510 164 S790 110 880 70" stroke-opacity="0.39"/><path d="M-30 204 C180 354 340 -52 510 169 S790 103 880 76" stroke-opacity="0.40"/><path d="M-30 208 C180 348 340 -44 510 174 S790 96 880 82" stroke-opacity="0.42"/><path d="M-30 212 C180 342 340 -36 510 179 S790 89 880 88" stroke-opacity="0.43"/><path d="M-30 216 C180 336 340 -28 510 184 S790 82 880 94" stroke-opacity="0.45"/><path d="M-30 220 C180 330 340 -20 510 189 S790 75 880 100" stroke-opacity="0.46"/><path d="M-30 224 C180 324 340 -12 510 194 S790 68 880 106" stroke-opacity="0.47"/><path d="M-30 228 C180 318 340 -4 510 199 S790 61 880 112" stroke-opacity="0.49"/><path d="M-30 232 C180 312 340 4 510 204 S790 54 880 118" stroke-opacity="0.50"/><path d="M-30 236 C180 306 340 12 510 209 S790 47 880 124" stroke-opacity="0.52"/><path d="M-30 240 C180 300 340 20 510 214 S790 40 880 130" stroke-opacity="0.53"/><path d="M-30 244 C180 294 340 28 510 219 S790 33 880 136" stroke-opacity="0.54"/><path d="M-30 248 C180 288 340 36 510 224 S790 26 880 142" stroke-opacity="0.56"/><path d="M-30 252 C180 282 340 44 510 229 S790 19 880 148" stroke-opacity="0.57"/><path d="M-30 256 C180 276 340 52 510 234 S790 12 880 154" stroke-opacity="0.59"/><path d="M-30 260 C180 270 340 60 510 239 S790 5 880 160" stroke-opacity="0.60"/><path d="M-30 264 C180 264 340 68 510 244 S790 -2 880 166" stroke-opacity="0.61"/><path d="M-30 268 C180 258 340 76 510 249 S790 -9 880 172" stroke-opacity="0.63"/><path d="M-30 272 C180 252 340 84 510 254 S790 -16 880 178" stroke-opacity="0.64"/><path d="M-30 276 C180 246 340 92 510 259 S790 -23 880 184" stroke-opacity="0.66"/><path d="M-30 280 C180 240 340 100 510 264 S790 -30 880 190" stroke-opacity="0.67"/><path d="M-30 284 C180 234 340 108 510 269 S790 -37 880 196" stroke-opacity="0.68"/></svg>
+<div class="tag"><i></i>演唱會 · 場次一覽</div><h1>想同邊個，<br>一齊聽現場？</h1><p>揀個啱大家嘅日子，睇吓有邊啲座區。</p></section>
+<section id="directory" aria-labelledby="directoryTitle">
+<div class="bar"><h2 id="directoryTitle">即將舉行<span id="matches" aria-live="polite">9 場</span></h2><input type="search" id="find" placeholder="搜尋歌手、日期或座區" aria-label="搜尋歌手、日期或座區"></div>
+<div id="artists" role="group" aria-label="按演出篩選"><button value="" aria-pressed="true">全部</button><button value="劉德華香港站" aria-pressed="false">劉德華香港站</button><button value="張敬軒澳門站" aria-pressed="false">張敬軒澳門站</button><button value="BTS 香港站" aria-pressed="false">BTS 香港站</button></div>
+<details open><summary><time datetime="2026-12-24">12月24日<small>2026年 · 星期四</small></time><strong>劉德華香港站</strong><span class="pending">餘票及價錢待確認</span><span class="reveal">收起座區</span></summary>
+<div class="areas"><b>座區</b><span>46 區</span><p>座區只供參考，未確認有飛或連位。</p></div></details>
+<details><summary><time datetime="2026-12-26">12月26日<small>2026年 · 星期六</small></time><strong>劉德華香港站</strong><span class="pending">餘票及價錢待確認</span><span class="reveal">睇座區</span></summary>
+<div class="areas"><b>座區</b><span>46 區</span><span>66 區</span><p>座區只供參考，未確認有飛或連位。</p></div></details>
+<details><summary><time datetime="2026-12-29">12月29日<small>2026年 · 星期二</small></time><strong>劉德華香港站</strong><span class="pending">餘票及價錢待確認</span><span class="reveal">睇座區</span></summary>
+<div class="areas"><b>座區</b><span>73 區</span><p>座區只供參考，未確認有飛或連位。</p></div></details>
+<details><summary><time datetime="2026-12-31">12月31日<small>2026年 · 星期四</small></time><strong>劉德華香港站</strong><span class="pending">餘票及價錢待確認</span><span class="reveal">睇座區</span></summary>
+<div class="areas"><b>座區</b><span>44 區</span><span>76 區</span><p>座區只供參考，未確認有飛或連位。</p></div></details>
+<details><summary><time datetime="2027-01-09">1月9日<small>2027年 · 星期六</small></time><strong>張敬軒澳門站</strong><span class="pending">餘票及價錢待確認</span><span class="reveal">睇座區</span></summary>
+<div class="areas"><b>座區</b><span>204 區</span><span>209 區</span><span>302 區</span><span>303 區</span><span>305 區</span><span>306 區</span><span>308 區</span><span>309 區</span><p>座區只供參考，未確認有飛或連位。</p></div></details>
+<details><summary><time datetime="2027-01-10">1月10日<small>2027年 · 星期日</small></time><strong>張敬軒澳門站</strong><span class="pending">餘票及價錢待確認</span><span class="reveal">睇座區</span></summary>
+<div class="areas"><b>座區</b><span>203 區</span><span>209 區</span><span>302 區</span><p>座區只供參考，未確認有飛或連位。</p></div></details>
+<details><summary><time datetime="2027-03-04">3月4日<small>2027年 · 星期四</small></time><strong>BTS 香港站</strong><span class="pending">餘票及價錢待確認</span><span class="reveal">睇座區</span></summary>
+<div class="areas"><b>座區</b><span>101 區</span><span>102 區</span><span>103 區</span><span>107 區</span><span>109 區</span><span>202 區</span><span>203 區</span><span>212 區</span><span>215 區</span><span>216 區</span><span>217 區</span><span>218 區</span><span>219 區</span><span>221 區</span><span>223 區</span><span>224 區</span><span>227 區</span><span>228 區</span><span>229 區</span><span>230 區</span><span>231 區</span><span>232 區</span><span>235 區</span><span>237 區</span><span>238 區</span><span>502 區</span><span>503 區</span><span>504 區</span><span>505 區</span><span>507 區</span><span>508 區</span><span>509 區</span><span>512 區</span><span>513 區</span><span>514 區</span><span>515 區</span><span>516 區</span><span>518 區</span><span>519 區</span><span>520 區</span><span>521 區</span><span>522 區</span><span>524 區</span><span>529 區</span><span>A2 區</span><p>座區只供參考，未確認有飛或連位。</p></div></details>
+<details><summary><time datetime="2027-03-06">3月6日<small>2027年 · 星期六</small></time><strong>BTS 香港站</strong><span class="pending">餘票及價錢待確認</span><span class="reveal">睇座區</span></summary>
+<div class="areas"><b>座區</b><span>101 區</span><span>102 區</span><span>103 區</span><span>109 區</span><span>110 區</span><span>202 區</span><span>203 區</span><span>212 區</span><span>213 區</span><span>215 區</span><span>218 區</span><span>219 區</span><span>223 區</span><span>224 區</span><span>225 區</span><span>226 區</span><span>227 區</span><span>229 區</span><span>230 區</span><span>231 區</span><span>232 區</span><span>235 區</span><span>237 區</span><span>238 區</span><span>239 區</span><span>240 區</span><span>502 區</span><span>503 區</span><span>504 區</span><span>506 區</span><span>507 區</span><span>513 區</span><span>515 區</span><span>516 區</span><span>517 區</span><span>518 區</span><span>519 區</span><span>520 區</span><span>521 區</span><span>522 區</span><span>523 區</span><span>524 區</span><span>525 區</span><span>526 區</span><span>527 區</span><span>528 區</span><span>529 區</span><span>533 區</span><span>535 區</span><span>536 區</span><span>537 區</span><span>538 區</span><span>539 區</span><span>A6 區</span><span>B4 區</span><span>B5 區</span><span>B6 區</span><span>B8 區</span><span>C5 區</span><p>座區只供參考，未確認有飛或連位。</p></div></details>
+<details><summary><time datetime="2027-03-07">3月7日<small>2027年 · 星期日</small></time><strong>BTS 香港站</strong><span class="pending">餘票及價錢待確認</span><span class="reveal">睇座區</span></summary>
+<div class="areas"><b>座區</b><span>101 區</span><span>102 區</span><span>103 區</span><span>105 區</span><span>107 區</span><span>109 區</span><span>110 區</span><span>202 區</span><span>203 區</span><span>212 區</span><span>215 區</span><span>217 區</span><span>218 區</span><span>219 區</span><span>223 區</span><span>224 區</span><span>225 區</span><span>226 區</span><span>227 區</span><span>228 區</span><span>229 區</span><span>230 區</span><span>231 區</span><span>232 區</span><span>234 區</span><span>235 區</span><span>236 區</span><span>237 區</span><span>238 區</span><span>239 區</span><span>240 區</span><span>502 區</span><span>503 區</span><span>504 區</span><span>505 區</span><span>507 區</span><span>511 區</span><span>512 區</span><span>513 區</span><span>515 區</span><span>518 區</span><span>519 區</span><span>520 區</span><span>521 區</span><span>522 區</span><span>524 區</span><span>525 區</span><span>529 區</span><span>532 區</span><span>533 區</span><span>534 區</span><span>536 區</span><span>537 區</span><span>538 區</span><span>539 區</span><span>A2 區</span><span>A6 區</span><span>B4 區</span><span>B5 區</span><span>B6 區</span><span>B7 區</span><span>B8 區</span><span>C5 區</span><p>座區只供參考，未確認有飛或連位。</p></div></details>
+
+<div id="empty" hidden><p>搵唔到符合條件嘅場次。</p><button id="reset">睇全部場次</button></div>
+<p class="sub">只列出部分場次。餘票及價錢待確認，暫未開放網上留位或購票。</p></section>
+<section class="purpose" aria-labelledby="why"><div><p class="eyebrow">關於 Trendmart</p><h2 id="why">有啲歌，<br>想同你一齊唱。</h2></div><div><p>一首歌，自己聽過幾百次。最想記住嘅，可能係同朋友喺現場合唱嗰一次。</p><p>我哋由演唱會開始，將日子同座區放埋一齊，等你同想約嘅人慢慢揀。</p></div></section></main>
+<footer>Trendmart　／　同你鍾意嘅，再近一步。</footer>
+<template id="demo">
+<header><div class="identity"><a href="./" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJpIiB4MT0iLjgiIHkxPSIwIiB4Mj0iLjE1IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg5NzFmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ4MmVkYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNSAyNCAyNCkiPjxwYXRoIGZpbGw9InVybCgjaSkiIGQ9Ik0zIDE1YTYgNiAwIDAgMSA2LTZoMzBhNiA2IDAgMCAxIDYgNnY1YTQgNCAwIDEgMCAwIDh2NWE2IDYgMCAwIDEtNiA2SDlhNiA2IDAgMCAxLTYtNnYtNWE0IDQgMCAxIDAgMC04eiIvPjxwYXRoIGQ9Ik0zMi41IDEwdjRtMCA1djNtMCA1djNtMCA1djMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xOS43IDE0LjZjMS44IDYuOCAzIDcuOSA5LjEgOS4yLTYuMyAxLjgtNy43IDMuMS05LjEgOS41LTEuNC02LjItMy4xLTcuOS05LjMtOS41IDYuMy0xLjUgNy44LTIuNyA5LjMtOS4yWiIgZmlsbD0id2hpdGUiLz48L2c+PC9zdmc+Cg==" width="42" alt="">Trendmart</a><button class="whyLink" data-action="story" aria-label="關於 Trendmart">同你鍾意嘅，再近一步。</button></div><a class="demoBack" href="./">返回演出</a><nav id="links"></nav></header>
 <main>
 <section id="hero" aria-label="精選演出"></section>
 <section class="explore" id="concerts">
@@ -67,7 +158,12 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;pad
 </section></main>
 <footer>Trendmart　／　體驗版 · 重新載入會清空模擬訂單。演出、座位同訂單全部係模擬資料，唔會扣款或出票。</footer>
 <dialog aria-labelledby="title"><button class="close" aria-label="關閉">×</button><article></article></dialog>
-<script type="module">const paths={
+</template>
+<script type="module">
+if(location.search==="?demo=1"){
+document.title="Trendmart ｜ 模擬揀位"
+document.body.replaceChildren(document.getElementById("demo").content.cloneNode(true))
+const paths={
   stars:'<path d="M10 4Q11.6 11.4 19 13Q11.6 14.6 10 22Q8.4 14.6 1 13Q8.4 11.4 10 4Z"/><path d="M19 1v6m-3-3h6M4 3v3M2.5 4.5h3"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18M8 14h1m3 0h1m3 0h.1M8 17.5h1m3 0h1"/>',
   ticket:'<path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5zM15.3 5v2m0 4v2m0 4v2"/>',
@@ -151,7 +247,7 @@ const scopes=[['all','全部'],['pair','一齊坐'],['few','餘 5 張或以下']
 async function load(){
  const result=await api('shop')
  shop=result;offset=result.now-Date.now();loaded=Date.now()
- $('#links').innerHTML='<span class="offline">體驗版</span>'+btn('orders','',icon('ticket',19)+' 我的訂單')
+ $('#links').innerHTML='<span class="offline">模擬揀位</span>'+btn('orders','',icon('ticket',19)+' 我的訂單')
  groups=unique(shop.lots.map(l=>l.art)).map(i=>shop.lots.filter(l=>l.art===i))
  if(!groups.length){$('#filters').replaceChildren();$('#count').textContent='0 場';$('#hero').innerHTML='';$('#list').innerHTML='暫無即將舉行嘅演出';return}
  hero(Math.min(featured,groups.length-1));cards()
@@ -290,4 +386,34 @@ async function refresh(){
 setInterval(refresh,30000)
 document.addEventListener('visibilitychange',refresh)
 load().catch(fail)
+
+}else{
+const $=s=>document.querySelector(s)
+const search=$('#find'),shows=[...document.querySelectorAll('#directory details')],buttons=[...document.querySelectorAll('#artists button')]
+const key=s=>s.normalize('NFKC').toLowerCase().replace(/區|\s+/g,'')
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Hong_Kong'}).format(new Date())
+let artist=''
+function apply(){
+ let n=0
+ const query=search.value.trim().split(/\s+/).map(key)
+ for(const row of shows){
+  const day=row.querySelector('time').dateTime
+  const name=row.querySelector('strong').textContent
+  const label=key(name+' '+row.querySelector('time').textContent+' '+day+' '+day.substring(5).replace('-','/')+' '+[...row.querySelectorAll('.areas span')].map(s=>s.textContent).join('|'))
+  const hit=day>=today&&(!artist||artist===name)&&query.every(s=>label.includes(s))
+  row.hidden=!hit
+  if(hit)n++
+  if(search.value.trim())row.open=hit
+ }
+ $('#matches').textContent=n+' 場'
+ $('#empty').hidden=!!n
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.value===artist))
+}
+for(const b of buttons)b.onclick=()=>{artist=b.value;search.value='';apply()}
+$('#reset').onclick=()=>{artist='';search.value='';apply();search.focus()}
+search.oninput=apply
+for(const row of shows)row.ontoggle=()=>{row.querySelector('.reveal').textContent=row.open?'收起座區':'睇座區'}
+apply()
+
+}
 </script></body></html>
