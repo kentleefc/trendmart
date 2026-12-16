@@ -244,10 +244,63 @@ body.feed:has(dialog[open]){overflow:hidden}
 .item .line{gap:4px}.item .equation{font-size:.87rem}.item .equation b{font-size:.95rem}
 }
 @media(max-width:375px){.info.zones:after{display:none}.asof span{max-width:78%}.priceList b{font-size:.94rem}.priceList button{gap:7px;padding:11px 9px}.priceList strong{font-size:.9rem}}
-@media(max-height:540px){#choose>.line{flex:1}#sum{flex-wrap:wrap;gap:6px}.priceList small{display:block}#quantity{flex-shrink:0}#add{font-size:.94rem;padding-inline:5px}}</style></head><body class="feed">
+@media(max-height:540px){#choose>.line{flex:1}#sum{flex-wrap:wrap;gap:6px}.priceList small{display:block}#quantity{flex-shrink:0}#add{font-size:.94rem;padding-inline:5px}}#concierge{margin:0 0 20px;scroll-margin-top:14px}
+.askBar,.answerTop,.take,#examples,.askBar label,.reply{display:flex;align-items:center;gap:12px}
+.askBar{border:1px solid #a98cfb69;background:linear-gradient(105deg,#271f3c,#1b1b25 65%);border-radius:19px;padding:7px 8px 7px 18px}
+.askBar label{gap:8px;white-space:nowrap;font-weight:720;color:#dfd1ff;font-size:1.12rem}
+#request{background:transparent;border:0;border-left:1px solid #ffffff26;flex:1;min-width:0;padding:8px 15px;border-radius:0;font-size:1.04rem;color:#fff;min-height:44px}
+#request::placeholder{color:#bcb7ca}
+#concierge button{min-height:42px;padding:9px 17px;font-size:1rem;border-radius:13px}
+#concierge .cta{white-space:nowrap;padding:10px 23px;min-height:46px;background:#d5c5ff;color:#211933}
+#examples{gap:10px;color:#afa9c0;font-size:.9rem;flex-wrap:wrap;margin-top:6px}
+#examples button{font-size:.91rem;color:#cfc1f7;background:none;border:0;min-height:36px;padding:4px 7px;text-align:left}
+#examples button:hover,.reply button:hover{color:#fff;text-decoration:underline}
+#answer{padding:20px 22px;border-radius:18px;background:#191821;margin-top:10px;border:1px solid #ffffff18}
+.answerTop,.take{justify-content:space-between}
+#resultTitle{font-size:1.18rem}
+#concierge #clearAnswer{background:#ffffff0e;display:grid;place-items:center;border:0;padding:0;width:42px;flex:none;border-radius:100%}
+#results>p,.qualifier,.reply span{color:#c3bed0;font-size:.94rem}
+#results>button{margin:10px 10px 0 0}
+.matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin:16px 0}
+#concierge .matchOption{position:relative;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;background:#22212c;border:1px solid #ffffff20;padding:14px 16px;font-variant-numeric:tabular-nums}
+.matchOption strong:first-child{grid-column:1/-1;font-weight:550;color:#d2cee0;font-size:.95rem;padding-right:22px}
+.matchOption b{grid-column:1/-1;font-size:1.16rem;overflow-wrap:anywhere}
+.matchOption strong:last-child{font-size:1.12rem;color:#e2d8ff;grid-column:1/-1}
+.matchOption small{color:#c3b9df;font-size:.92rem}
+.matchOption:before{content:"";position:absolute;top:15px;right:14px;width:16px;height:16px;border-radius:50%;border:1px solid #938ba8}
+#concierge .matchOption[aria-pressed=true]{background:#322849;border-color:#c9aeff}
+.matchOption[aria-pressed=true]:before{background:#d6c3ff;box-shadow:inset 0 0 0 3px #322849;border-color:#d6c3ff}
+.reply{border-top:1px solid #ffffff20;margin-top:16px;padding-top:10px;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.reply strong{color:#d8caff}.reply p{width:100%;line-height:1.75;user-select:text}
+#concierge .reply button{background:none;border:0;padding:4px;color:#dbccff}
+@media(max-width:760px){
+ .askBar{display:grid;grid-template-columns:1fr auto;gap:3px;padding:9px 10px 8px 14px;border-radius:16px}
+ #request{grid-column:1/-1;grid-row:2;padding:5px 0 0;border:0;width:100%;font-size:1rem;min-height:39px}
+ #concierge #runMatch{font-size:.96rem;min-height:39px;padding:6px 16px}
+ #examples{gap:2px;flex-wrap:nowrap}#examples button:nth-child(n+3){display:none}#examples button{font-size:.84rem}
+ #answer{padding:13px}#resultTitle{font-size:1.04rem}.matches{gap:7px;margin:12px 0}
+ .take{flex-direction:column;align-items:stretch;gap:10px}.qualifier{font-size:.9rem}
+ #concierge .matchOption{gap:1px 5px;padding:10px 11px}.matchOption strong:first-child{font-size:.88rem}
+ .matchOption b{font-size:1.02rem;grid-column:1;grid-row:2}
+ .matchOption small{grid-row:2;grid-column:2;text-align:right}
+ .matchOption strong:last-child{grid-column:2;grid-row:3;font-size:.99rem;text-align:right}
+ .matchOption span{font-size:.9rem}.matchOption:before{top:10px;right:12px}
+}
+@media(max-width:760px){
+ .askBar label{grid-area:1/1}.askBar #runMatch{grid-area:1/2}.askBar #request{grid-area:2/1/3/3}
+ .matchOption b{grid-column:1/-1;grid-row:2}.matchOption small{grid-column:2;grid-row:3}
+ .matchOption span{grid-column:1;grid-row:3}.matchOption strong:last-child{grid-area:4/1/5/3;text-align:left}
+}
+</style></head><body class="feed">
 <header class="top"><a href="./" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJpIiB4MT0iLjgiIHkxPSIwIiB4Mj0iLjE1IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg5NzFmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ4MmVkYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNSAyNCAyNCkiPjxwYXRoIGZpbGw9InVybCgjaSkiIGQ9Ik0zIDE1YTYgNiAwIDAgMSA2LTZoMzBhNiA2IDAgMCAxIDYgNnY1YTQgNCAwIDEgMCAwIDh2NWE2IDYgMCAwIDEtNiA2SDlhNiA2IDAgMCAxLTYtNnYtNWE0IDQgMCAxIDAgMC04eiIvPjxwYXRoIGQ9Ik0zMi41IDEwdjRtMCA1djNtMCA1djNtMCA1djMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xOS43IDE0LjZjMS44IDYuOCAzIDcuOSA5LjEgOS4yLTYuMyAxLjgtNy43IDMuMS05LjEgOS41LTEuNC02LjItMy4xLTcuOS05LjMtOS41IDYuMy0xLjUgNy44LTIuNyA5LjMtOS4yWiIgZmlsbD0id2hpdGUiLz48L2c+PC9zdmc+Cg==" width="42" alt="">Trendmart</a><div class="searchBox"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.8"/><path d="m15.2 15.2 5.8 5.8"/></svg><input id="find" type="search" placeholder="搜尋歌手、日期或座區" aria-label="搜尋歌手、日期或座區"></div><div class="actions"><button id="saved" aria-pressed="false" aria-label="收藏"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.9a5.6 5.6 0 0 0-8 0l-.8.9-.9-.9a5.6 5.6 0 0 0-8 8L12 21.2l8.8-8.3a5.6 5.6 0 0 0 0-8Z"/></svg><b>收藏</b><span>0</span></button><button id="basket" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 1 1 8 0v3"/></svg>購物車<span>0</span></button></div></header>
 <main>
 <div class="intro"><h1>演唱會</h1><span id="totals" aria-live="polite"></span><p>同你鍾意嘅，再近一步。</p></div>
+<section id="concierge" aria-label="AI 揀飛">
+<div class="askBar"><label for="request"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 2Q11 11 20 12Q11 13 10 22Q9 13 0 12Q9 11 10 2M19 0Q19 5 24 5Q19 5 19 10Q19 5 14 5Q19 5 19 0"/></svg>AI 揀飛</label>
+<input id="request" type="text" enterkeyhint="search" maxlength="360" autocomplete="off" spellcheck="false" aria-label="輸入歌手、日期、預算同張數" placeholder="想睇邊個？輸入日期、預算同張數"><button id="runMatch" class="cta">幫我配對</button></div>
+<div id="examples"><span>試吓</span></div>
+<div id="answer" hidden><div class="answerTop"><strong id="resultTitle" role="status"></strong><button id="clearAnswer" aria-label="清除配對"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div id="results"></div></div>
+</section>
 <div class="tools"><div id="places" role="group" aria-label="地區"><button value="" aria-pressed="true">全部</button><button value="香港">香港</button><button value="澳門">澳門</button></div>
 <label class="month"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><select id="month" aria-label="演出月份"><option value="">全部月份</option></select></label>
 <button id="zonesOnly" aria-pressed="false"><span></span>有座區資料</button></div>
@@ -667,7 +720,7 @@ function badge(){
 function saveCart(){
  cart=cleanCart(cart,today())
  try{localStorage.setItem(key,JSON.stringify(cart));stored=true}catch{stored=false}
- badge()
+ badge();updateChoice()
 }
 basket.disabled=true;zonesOnly.disabled=true
 function stepper(o,n,change){
@@ -824,8 +877,8 @@ function drawBag(stage,note='',rows=cart){
 basket.onclick=()=>openBag()
 bag.addEventListener('close',()=>{bagVersion++})
 $('#closeBag').onclick=()=>bag.close()
-window.addEventListener('storage',e=>{if(lastUpdate&&(e.key===key||e.key===null)){loadCart();badge();if(bag.open)openBag('清單已更新。');if(modal.open)modal.close()}})
-document.addEventListener('visibilitychange',()=>{if(lastUpdate&&!document.hidden&&today()!==activeDay){activeDay=today();modal.close();saveCart();render();if(bag.open)openBag()}})
+window.addEventListener('storage',e=>{if(lastUpdate&&(e.key===key||e.key===null)){loadCart();badge();updateChoice();if(bag.open)openBag('清單已更新。');if(modal.open)modal.close()}})
+document.addEventListener('visibilitychange',()=>{if(lastUpdate&&!document.hidden&&today()!==activeDay){activeDay=today();modal.close();saveCart();render();checkSuggestions(true);updateExamples();if(bag.open)openBag()}})
 $('#dismiss').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}}
 all('#places button').forEach(b=>b.onclick=()=>{place=b.value;render()})
@@ -852,7 +905,7 @@ function refresh(){
  pending=(async()=>{
   const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000)
   try{
-   const response=await fetch('./inventory.json?check='+Math.floor(Date.now()/60000),{cache:'no-store',credentials:'omit',redirect:'error',signal:abort.signal})
+   const response=await fetch('./inventory.json?check='+Date.now(),{cache:'no-store',credentials:'omit',redirect:'error',signal:abort.signal})
    if(!response.ok)throw Error()
    const data=await response.json()
    if(!validSnapshot(data))throw Error()
@@ -869,12 +922,14 @@ function refresh(){
      if(old!==cart.length)warning='部分票價或餘票已變更，無效選項已移除。'
      if(bag.open)openBag('票務資料已更新，請重新核對。')
     }
-    badge();render();basket.disabled=false;zonesOnly.disabled=false
+    badge();render();basket.disabled=false;zonesOnly.disabled=false;updateExamples()
    }
+   checkSuggestions(true)
    freshness.textContent='每小時核對 · 最近變更 '+lastUpdate+'（香港時間）'+warning
    $('#again').hidden=true
    return true
   }catch{
+   checkSuggestions(false)
    freshness.textContent=version?'暫時無法核對，顯示上次資料 · '+lastUpdate:'暫時無法載入票價及餘票，請重試。'
    $('#again').hidden=false
    return false
@@ -885,6 +940,298 @@ function refresh(){
 $('#again').onclick=refresh
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
 setInterval(()=>{if(!document.hidden)refresh()},300000)
+
+function digits(text){
+  if(/^\d+$/.test(text))return +text
+  const value=c=>'零一二三四五六七八九'.indexOf(c==='兩'?'二':c)
+  if(text.includes('十')){
+    const [t,u]=text.split('十')
+    return (t?value(t):1)*10+(u?value(u):0)
+  }
+  return [...text].reduce((n,c)=>n*10+value(c),0)
+}
+function colloquialMoney(input){
+ // 六千五、1萬2、千零八 and mixed numerals. Reject out-of-order scales.
+ const scales={萬:10000,千:1000,百:100,十:10}
+ return input.replace(/(\d+(?:\.\d+)?)\s*(?:k(?![a-z])|千(?=\D|$)|萬(?=\D|$))/g,(w,n,i,t)=>{
+  if(!w.endsWith('k')&&/^[零一二兩三四五六七八九十百千萬]/.test(t.slice(i+w.length)))return w
+  return String(Math.round(+n*(w.endsWith('萬')?10000:1000)))
+ }).replace(/[0-9零一二兩三四五六七八九十]*[萬千百][0-9零一二兩三四五六七八九十百千萬]*/g,w=>{
+  let total=0,tmp='',last=100000
+  for(const c of w){
+   if(scales[c]){
+    if(last<=scales[c])return w
+    last=scales[c];total+=(tmp?digits(tmp):1)*last;tmp=''
+   }else tmp+=c
+  }
+  return String(total+(tmp?digits(tmp)*(tmp.length===1?last/10:1):0))
+ })
+}
+// Local character n-gram classifier. A small labelled corpus is fitted once per page.
+// Low-confidence or conflicting price scopes must be confirmed by the visitor.
+function trainIntent(corpus){
+ const grams=s=>{
+  const t=s.toLowerCase().replace(/[^a-z\u3400-\u9fff]/g,'')
+  const v=new Set()
+  for(let k=2;k<=4;k++)for(let i=k;i<=t.length;i++)v.add(t.slice(i-k,i))
+  return v
+ }
+ const df=new Map(),docs=[]
+ for(const [c,examples] of Object.entries(corpus))for(const phrase of examples.split('|')){
+  const v=grams(phrase);docs.push({c,v})
+  for(const g of v)df.set(g,(df.get(g)||0)+1)
+ }
+ const weight=g=>Math.log((1+docs.length)/(1+df.get(g)))**2
+ const norm=v=>Math.sqrt([...v].reduce((s,g)=>s+weight(g),0))||1
+ for(const doc of docs)doc.size=norm(doc.v)
+ return input=>{
+  const v=new Set([...grams(input)].filter(g=>df.has(g))),length=norm(v),scores={}
+  for(const {c,v:words,size} of docs){
+   let dot=0
+   for(const g of words)if(v.has(g))dot+=weight(g)
+   scores[c]=Math.max(scores[c]||0,dot/(length*size))
+  }
+  const [[best,a],[,b]]=Object.entries(scores).sort((x,y)=>y[1]-x[1])
+  return a>=.52&&a-b>.2?best:''
+ }
+}
+const budgetIntent=trainIntent({
+ unit:'每張|每張預算|每人|每位|人均|單價|一張|一位|每人最多|每張唔過|每張上限|一人預算|每張飛|一張飛|每張幾錢|一個人預算|每個人|每人畀|一人限|每飛|per ticket|per person|each|apiece|per head|一人一張|平均一張|逐張計|一人出|一人比',
+ total:'總預算|合共|總共|一共|加埋|兩張夾埋|夾埋|埋單|全包|總價|一齊計|全部加埋|夾份|加起來|加起身|總數|總額|一齊畀|全數|合計|連埋|兩個人夾|成班人|所有飛加埋|total|altogether|combined|for both|all in|一筆過|全部唔過|一共最多'
+})
+const sortIntent=trainIntent({soon:'最早|早啲睇|快啲睇|最近一場|越早越好|盡快睇|早啲去|earliest|soonest|第一場',cheap:'最平|平啲|平優先|平價|慳錢|最抵|平嘅先|cheapest|lowest|平飛|越平越好'})
+const nicknames={
+ 'andy-lau':'華仔|刘德华|華Dee|劉華|华仔|andy',bts:'防彈|防弹少年团|防弹',
+ 'joey-yung':'祖兒|容祖儿|joey','hins-cheung':'張軒|張敬軒|轩公|軒公|hins|张敬轩',
+ 'eason-chan':'eason|陳醫生|臣奕迅|陈奕迅|吹神','bruno-mars':'bruno|火星人',
+ 'aaron-kwok':'城城|aaron','sammi-cheng':'sammi|鄭秀文|郑秀文','nick-cheung':'张家辉',
+ 'lam-yeh':'林子祥|葉蒨文|葉倩文|白頭到老|George Lam|Sally Yeh',jxj:'SEVENTEEN|JEONGHAN X JOSHUA',
+ 'linda-chung':'钟嘉欣|嘉欣','jason-zhang':'张杰','gareth-t':'湯令山|汤令山','yo-yo-ma':'马友友',
+ babymonster:'baemon|寶怪',boynextdoor:'bnd|門童',twins:'twins',mirror:'鏡仔'
+}
+function artistMatches(s){
+ const names=s.replace(/[\s.・-]/g,'')
+ return shows.filter(e=>[e.name,e.alias,e.id,...(nicknames[e.id]||'').split('|')].some(token=>{
+  const key=token.toLowerCase().replace(/[\s.・-]/g,'')
+  return key&&(/[a-z]/.test(key)?new RegExp('(?:^|[^a-z])'+key+'(?![a-z])').test(names)||new RegExp('(?:^|[^a-z])'+key+'(?![a-z])').test(s):names.includes(key))
+ }))
+}
+function suggestTickets(raw,now,choice=''){
+ const ask=(message,more={})=>({rows:[],message,...more})
+ let s=raw.normalize('NFKC').trim().toLowerCase().replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1').replace(/\s+/g,' ').replace(/张/g,'張').replace(/两/g,'兩').replace(/号/g,'號').replace(/总/g,'總').replace(/预算/g,'預算').replace(/区/g,'區')
+ s=s.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?=tickets?|tix|pax)/g,(_,n)=>String('zero one two three four five six seven eight nine ten'.split(' ').indexOf(n))+' ')
+ const events=artistMatches(s)
+ if(events.length!==1)return ask(events.length?'一次幫你搵一個演出，想先睇邊個呀？':'想睇邊個歌手或者組合呀？請用演出一覽入面嘅名。')
+ const e=events[0],name=e.name+' '+e.place+'站'
+ if((/澳門|澳门|macau|macao/.test(s)&&e.place!=='澳門')||(/香港|hong kong|\bhk\b(?!\s*\$)/.test(s)&&e.place!=='香港'))return ask('而家只搵到 '+name+' 嘅日程。你會考慮呢一站嗎？')
+ if(/唔要|不要|除咗|除外|唔想|視阻|輪椅|頭排|前排|前列|前面|近台|山頂|內場|企位|坐位|\d+\s*[行排]|vip|standing|一定.*連|必須.*連|只要連|要連[位座]|要坐埋|保證連/.test(s))return ask(name+' 嘅位置同連位要人手確認，暫時未可以按呢個要求揀飛。')
+ if(/人民幣|美金|美元|澳門幣|台幣|rmb|cny|usd|mop|twd|[¥€£]/.test(s))return ask('你嘅預算換成港幣係幾多呀？')
+ const cn='[0-9零一二兩三四五六七八九十]{1,3}'
+ let days=e.days.filter(d=>d>=now)
+ const dateAsk='想睇邊一日呀？請寫一個完整日期，例如「12月18日」。'
+ const months='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ')
+ const mm=m=>months.indexOf(m.slice(0,3))+1
+ const monthName='(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)'
+ s=s.replace(new RegExp('\\b'+monthName+'\\s*(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(20\\d{2}))?\\b','g'),(_,m,d,y)=>(y?y+'年':'')+mm(m)+'月'+d+'日')
+ .replace(new RegExp('(\\d{1,2})(?:st|nd|rd|th)?\\s*'+monthName+'\\b(?:,?\\s+(20\\d{2}))?','g'),(_,d,m,y)=>(y?y+'年':'')+mm(m)+'月'+d+'日')
+ const dates=[]
+ const year=Number(now.slice(0,4))
+ if(/今年|明年|下年/.test(s)){
+  const y=year+Number(/明年|下年/.test(s))
+  days=days.filter(d=>+d.slice(0,4)===y);s=s.replace(/今年|明年|下年/g,' ')
+ }
+ if(/(?:下|今|上)(?:一|個)?(?:禮拜|星期|周|週|月)|下個?月|今個?月|上個?月|(?:\d+|[一二三四五六七八九十]+)月(?:頭|尾|中|初|底)/.test(s))return ask(dateAsk)
+ s=s.replace(/(\d)(?=一張|一位|兩張|兩位|兩個人|兩人)/g,'$1 ')
+ s=s.replace(/(\d{1,2})月\s*(?=[0-9零一二兩三四五六七八九十]{1,2}\s*(?:張|位|個人|人|ticket))/g,'$1月,')
+
+ s=s.replace(/今日|今天|今晚|聽日|明天|明晚|後日|後天/g,w=>{
+  const delta=/後/.test(w)?2:/聽|明/.test(w)?1:0
+  dates.push(new Date(Date.parse(now)+delta*86400000).toISOString().slice(0,10));return ' '
+ })
+ s=s.replace(/平安夜/g,'12月24日').replace(/聖誕節?/g,'12月25日').replace(/除夕|跨年/g,'12月31日').replace(/元旦/g,'1月1日')
+ let uncertain=false
+ s=s.replace(/(20\d\d)[-/.](\d{1,2})[-/.](\d{1,2})/g,'$1年$2月$3日')
+ .replace(/(\d{1,2})\s*[/.-]\s*(\d{1,2})(?!\d)(?:[/.-](20\d\d))?(?:號|日)?/g,(full,a,b,y,pos,t)=>{
+  if(full.includes('.')&&(/[$\d]$/.test(t.slice(0,pos))||/^[k千萬]/.test(t.slice(pos+full.length))))return full
+  if(/\d$/.test(t.slice(0,pos)))return full
+  const pairs=[[+a,+b],[+b,+a]].filter(([m,d])=>e.days.some(v=>+v.slice(5,7)===m&&+v.slice(8)===d))
+  if((pairs.length>1&&a!==b)||!pairs.length)uncertain=true
+  return (y?y+'年':'')+(pairs[0]||[]).join('月')+'日'
+ })
+ s=s.replace(new RegExp('(?:(20\\d{2})年\\s*)?('+cn+')\\s*月(?:\\s*('+cn+')\\s*(?:號|日)?)?','g'),(w,y,m,d)=>{
+  if(!/月\s*$|[日號]$/.test(w)&&/[張位]/.test(s.slice(s.indexOf(w)+w.length).trim()[0]||''))uncertain=true
+  dates.push({y,m:digits(m),d:d?digits(d):null});return ' '
+ }).replace(new RegExp('('+cn+')\\s*(?:號|日)(?!期)','g'),(w,d)=>{dates.push({d:digits(d)});return ' '})
+ if(dates.length>1||uncertain||/下個?月|下星期|下周|下週|今個?月|今個?星期|\d年|\d\s*[至到~\-]\s*\d|[,、或同]\s*\d+\s*月|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december)\b/.test(s))return ask(dateAsk)
+ if(dates.length){
+  const f=dates[0]
+  days=days.filter(d=>typeof f==='string'?d===f:(!f.y||d.startsWith(f.y))&&(f.m==null||+d.slice(5,7)===f.m)&&(f.d==null||+d.slice(8)===f.d))
+  if(f.d!=null&&days.length>1)return ask(dateAsk)
+ }
+ const weekday=[...s.matchAll(/(?:星期|禮拜|週|周)([日天一二三四五六末])/g)]
+ if(weekday.length>1)return ask(dateAsk)
+ if(weekday.length){
+  const c=weekday[0][1]
+  days=days.filter(d=>c==='末'?/[六日]/.test(wk(d)):wk(d).endsWith(c==='天'?'日':c))
+  s=s.replace(weekday[0][0],' ')
+ }
+ if(!days.length)return ask(name+' 暫時冇符合呢個日期嘅場次，想唔想改睇第二日呀？')
+ const zones=[...s.matchAll(/(?:zone\s*)?([a-z]?\d{1,3}|[a-d]|gallery|circle|stalls|balcony)\s*區/g)]
+ if(zones.length>1)return ask('想先搵邊一個座區呀？')
+ const zone=zones[0]?.[1].toUpperCase()
+ if(zone)s=s.replace(zones[0][0],' ')
+ if(/區|section|zone/.test(s.replace(/不限座區|任何座區|邊區都得/g,'')))return ask('請跟演出頁嘅座區名查詢，例如「54區」。組合座區唔可以指定其中一區。')
+ s=s.replace(/(\d{3,})\s*(?:蚊|元)?\s*一張/g,'每張 $1 ').replace(/一對|1對|一pair|一雙/g,' 2張 ').replace(/孖飛/g,' 2張 ').replace(/(\d+)\s*連(?:位|座)?/g,' $1張連位')
+ if(/(?:\d+\s*[至到~或-]\s*\d+|\d+\.\d+|[-+]\d+)\s*(?:張|位|人|ticket)/.test(s))return ask('請講一個確實張數，例如「兩張」。')
+ const quantities=[]
+ const unitPhrase=/一(?:張|位|人|個人)(?=\s*(?:出|畀|比|最多|預算|唔過|大約|約|hk|\$|\d|[一二三四五六七八九兩]千))/.test(s)
+
+ s=s.replace(new RegExp('('+cn+')\\s*(?:張|位|個人|人(?!均)|tickets?|tix|pax|飛(?!機))','g'),(w,n,offset)=>{
+  if(digits(n)===1&&(/(每|平均|人均|逐)\s*$/.test(s.slice(0,offset))||/\d\s*(?:元|蚊|港幣|港元)?\s*$/.test(s.slice(0,offset))&&n==='一'))return w
+  quantities.push(digits(n));return ' '
+ })
+ let counts=[...new Set(quantities)]
+ if(counts.length===2&&counts.includes(1)&&unitPhrase)counts=counts.filter(n=>n!==1)
+ if(counts.length!==1||counts[0]<1||counts[0]>99)return ask('想要幾多張 '+name+' 嘅飛呀？請寫一個張數，例如「兩張」。')
+ const q=counts[0]
+ const together=q>1&&!/唔使連|唔需要連|不用連|唔駛連/.test(s)&&/連位|連座|坐埋|together|adjacent/.test(s)
+ s=colloquialMoney(s.replace(/唔多過|唔可以多過|唔超過/g,'最多').replace(/万/g,'萬'))
+ const prices=[...s.matchAll(/\d+(?:\.\d+)?/g)]
+ const unlimited=/不限預算|預算不限|冇預算上限|冇上限|價錢不限|幾錢都得|最平|最抵|cheapest|no budget/.test(s)
+ if(prices.length>1||/\d\s*[-到至~]|\d+\s*或\s*\d|\d{8}/.test(s)||/以上|起跳|至少|最少|多過|\-\s*\$?\d|萬|千|百/.test(s))return ask('請講一個港幣預算上限，例如「每張 3000 蚊」或者「總預算 6000 蚊」。')
+ if(!prices.length&&!unlimited)return ask('每張最多幾錢呀？可以加「每張 $3000」或者「不限預算」。',{unlimited:true})
+ const limit=prices.length?Math.round(Number(prices[0][0])*100):Infinity
+ if(prices.length&&(!Number.isSafeInteger(limit)||limit<=0||limit>9999999999||/\.\d{3}/.test(s)))return ask('請核對港幣預算，再試一次。')
+ const unit=unitPhrase||/每(?:一個人|個人|一?[張人位飛])|人均|單價|逐張|per\s*(?:ticket|person|head)|each|蚊張|蚊一張|元一張|一張|一位|一人|一個人|\/張|\/位/.test(s)
+ const total=/一共|總共|合共|總預算|總價|總額|總數|合計|加埋|夾埋|埋單|夾份|夾\s*\d|total|for both|共\s*(?:hk)?\s*\$?\s*\d/.test(s)
+ const scope=choice||(q===1||limit===Infinity?'unit':unit&&total?'':unit?'unit':total?'total':budgetIntent(s))
+ if(!scope)return ask('你講嘅 '+money(limit)+' 係每張定係 '+q+' 張加埋呀？',{limit,q})
+ const cap=limit===Infinity?'不限預算':(scope==='total'?'總預算 ':'每張最多 ')+money(limit)
+ const rows=[]
+ let available=0,canBuy=0
+ for(const d of days)for(const o of e.zones[d]||[]){
+  if(zone&&zone!==o.z)continue
+  available++
+  if(!feasible(o,q))continue
+  canBuy++
+  if(o.p*(scope==='total'?q:1)>limit)continue
+  rows.push({id:e.id,d,z:o.z,p:o.p,q})
+ }
+ const soon=sortIntent(s)==='soon'
+ rows.sort((a,b)=>(soon?a.d.localeCompare(b.d):0)||a.p-b.p||a.d.localeCompare(b.d)||a.z.localeCompare(b.z,'en',{numeric:true}))
+ const what=name+(days.length===1?' '+label(days[0]):'')+(zone?' '+zoneTitle(zone):'')
+ if(!rows.length)return ask('你好呀！'+what+(available?canBuy?' 暫時搵唔到符合你預算嘅 '+q+' 張飛。會唔會考慮調整預算或者睇第二日呀？':' 暫時冇一組可以一次揀 '+q+' 張嘅飛，想唔想睇第二場呀？':' 暫時未有可以揀嘅飛，想唔想睇吓其他場次呀？'))
+ return {rows,name,cap,scope,limit,q,soon,together}
+}
+function cantoneseReply(r){
+ const combo=/[-/]/.test(r.z)
+ return '你好呀！'+titleFor(r).replace(' · ',' ')+ ' '+label(r.d)+'（'+wk(r.d)+'）嗰場有 '+zoneTitle(r.z)+'嘅飛，每張 '+money(r.p)+'，'+r.q+' 張合共 '+money(r.p*r.q)+'。'+(combo?'呢組飛唔可以指定其中一區。':'')+(r.q>1?'餘票同連位都要再確認。':'餘票同位置要再確認。')+'呢個選擇啱唔啱你呀？'
+}
+
+const request=$('#request'),runMatch=$('#runMatch'),answer=$('#answer'),results=$('#results'),resultTitle=$('#resultTitle'),examples=$('#examples')
+let generation=0,selection=null,issued=0,issuedDay='',adding=false
+function action(title,fn,style=''){
+ const b=text('button',title);b.type='button';b.className=style;b.onclick=fn;return b
+}
+function updateExamples(){
+ examples.replaceChildren(text('span','試吓'))
+ for(const e of shows){
+  const day=e.days.find(d=>d>=activeDay&&e.zones[d]?.some(o=>feasible(o,2)))
+  if(!day)continue
+  const o=e.zones[day].find(o=>feasible(o,2)),total=examples.children.length===2
+  const query=e.name+' '+md(day)+' 兩張'+(total?'，合共 ':'，每張 ')+money(o.p*(total?2:1)).slice(2)+' 內'
+  examples.append(action(query,()=>{request.value=query;runSearch()}))
+  if(examples.children.length===3)break
+ }
+ examples.hidden=examples.children.length===1
+}
+function clearResult(title=''){
+ generation++;selection=null;issued=0;adding=false;runMatch.disabled=false
+ results.replaceChildren();resultTitle.textContent=title;answer.hidden=!title;examples.hidden=!!title||examples.children.length<2
+}
+function checkSuggestions(ok){
+ if(issued&&(!ok||version!==issued||issuedDay!==today()))clearResult(ok?'票務資料已更新，請再撳「幫我配對」核對最新選擇。':'暫時核對唔到餘票，請稍後再試。')
+}
+function updateChoice(){
+ const add=$('#addSuggestion')
+ if(!add||!selection||adding)return
+ const old=cart.find(r=>same(r,selection))
+ add.textContent=(old?old.q===selection.q?'已加入 · 查看購物車':'更新為 '+selection.q+' 張':'加入購物車')+' · '+money(selection.q*selection.p)
+}
+function draftBox(message){
+ const wrap=text('div',''),draft=text('p',message),label=text('strong','廣東話回覆草稿'),status=text('span','')
+ wrap.className='reply';status.setAttribute('role','status');draft.tabIndex=0
+ const copy=action('複製回覆',async()=>{
+  try{await navigator.clipboard.writeText(draft.textContent);status.textContent='已複製，未有發送。'}
+  catch{draft.focus();const range=document.createRange();range.selectNodeContents(draft);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);status.textContent='請手動複製已選文字。'}
+ })
+ wrap.append(label,copy,draft,status);results.append(wrap)
+ return msg=>{draft.textContent=msg;status.textContent=''}
+}
+async function addSuggestion(){
+ if(adding||!selection)return
+ const r=selection,token=generation,btn=$('#addSuggestion')
+ adding=true;btn.disabled=true;btn.textContent='核對緊最新票價同餘票…'
+ const ok=await refresh()
+ if(token!==generation)return
+ if(!ok||selection!==r||version!==issued||!cleanCart([r],today()).length){clearResult('票價或餘票有變，請重新配對。');return}
+ adding=false;btn.disabled=false
+ if(modal.open||bag.open){updateChoice();return}
+ const old=cart.find(x=>same(x,r))
+ const note=old?old.q===r.q?'呢個選擇已經喺購物車。':'已更新張數。':'已加入購物車。'
+ if(old)old.q=r.q
+ else cart.push({...r})
+ saveCart();openBag(note)
+}
+function showChoices(a){
+ const grid=text('div',''),line=text('div',''),note=text('p','')
+ grid.className='matches';line.className='take';note.className='qualifier'
+ const picks=a.rows.slice(0,3)
+ resultTitle.textContent=a.name+' · '+a.q+' 張 · '+a.cap
+ results.append(text('p',(a.soon?'最早場次優先':'由平到貴')+' · '+(a.rows.length>3?'顯示頭 3 個選擇，共 '+a.rows.length+' 個':'共 '+a.rows.length+' 個選擇')+' · 每小時核對'),grid,line)
+ const add=action('',addSuggestion,'cta');add.id='addSuggestion';line.append(note,add)
+ const changeDraft=draftBox('')
+ function choose(i){
+  if(adding)return
+  selection=picks[i]
+  ;[...grid.children].forEach((b,j)=>pressed(b,j===i))
+  const combo=/[-/]/.test(selection.z)
+  note.textContent=(combo?'組合座區不可指定其中一區。':'')+(a.together?'你想要連位，呢項要人手確認。':a.q>1?'連位待確認。':'')+'加入購物車唔會留位。'
+  changeDraft(cantoneseReply(selection));updateChoice()
+ }
+ picks.forEach((r,i)=>{
+  const b=action('',()=>choose(i),'matchOption'),o=offer(r)
+  b.append(text('strong',label(r.d)+' · '+wk(r.d)),text('b',zoneTitle(r.z)),text('span',money(r.p)+' × '+r.q+' 張'),text('small','餘 '+o.n+' 張'),text('strong','合共 '+money(r.q*r.p)))
+  grid.append(b)
+ })
+ choose(0)
+}
+async function runSearch(choice=''){
+ const raw=request.value.trim()
+ if(!raw){request.focus();clearResult('打低歌手、日期、預算同張數，或者試吓下面嘅例子。');examples.hidden=examples.children.length<2;return}
+ clearResult('核對緊最新票價同餘票…');const token=generation;runMatch.disabled=true
+ const ok=await refresh()
+ if(token!==generation)return
+ runMatch.disabled=false
+ if(!ok){clearResult('暫時核對唔到最新庫存，請稍後再試。');return}
+ issued=version;issuedDay=today();examples.hidden=true
+ const a=suggestTickets(raw,issuedDay,choice)
+ if(a.rows.length)showChoices(a)
+ else{
+  resultTitle.textContent=a.limit?'確認預算':a.unlimited?'補充預算':'未有配對結果'
+  if(a.limit)results.append(action('每張 '+money(a.limit),()=>runSearch('unit')),action(a.q+' 張合共 '+money(a.limit),()=>runSearch('total')))
+  if(a.unlimited)results.append(action('不限預算，睇最平',()=>{request.value=raw+' 不限預算';runSearch()}))
+  draftBox(a.message)
+ }
+ if(document.activeElement===request)request.blur()
+ if(answer.getBoundingClientRect().bottom>innerHeight||request.getBoundingClientRect().top<0)$('#concierge').scrollIntoView({block:'start'})
+}
+request.oninput=()=>clearResult()
+request.onkeydown=event=>{if(!event.isComposing&&event.key==='Enter'&&!runMatch.disabled)runSearch()}
+find.onkeydown=event=>{if(!event.isComposing&&event.key==='Enter'&&/張|位|預算|tickets?|\$|蚊|幾錢/.test(find.value)){request.value=find.value;find.value='';render();runSearch()}}
+runMatch.onclick=()=>runSearch()
+$('#clearAnswer').onclick=()=>{clearResult();request.value='';request.focus()}
+examples.hidden=true
 refresh()
 
 }
